@@ -26,8 +26,9 @@
     <Content Update="MerchantSdkConfiguration.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Update="SerilogConfig.json">
+    <Content Update="MerchantSdkConfiguration.local.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </Content>
     <Content Update="Views\Home\ResponseTokenization.cshtml">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
@@ -40,9 +41,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="cert-and-key.pfx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="Configuration\ApplePayJavascriptTemplate.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

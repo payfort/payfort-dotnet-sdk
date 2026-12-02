@@ -109,7 +109,7 @@ namespace APS.DotNetSDK.Tests.Web
             var service = new HtmlProvider();
 
             //act
-            var expectedResult = "<iframe name='apsFrame' src='' width='600' height='440'></iframe><br>" +
+            var expectedResult = "<iframe name='apsFrame' src='' width='600' height='440' sandbox='allow-forms allow-scripts allow-same-origin allow-top-navigation'></iframe><br>" +
                 "<form action='https://sbcheckout.payfort.com/FortAPI/paymentPage' method='post' id='apsIframeForm' target='apsFrame'><br>" +
                 "<input type='hidden' name='service_command' value=\"TOKENIZATION\">" +
                 "<input type='hidden' name='card_holder_name' value=\"Andreea's\">" +
@@ -169,7 +169,7 @@ namespace APS.DotNetSDK.Tests.Web
             var service = new HtmlProvider();
 
             //act
-            var expectedResult = "<iframe name='apsFrame' src='' width='600' height='440'></iframe><br>" +
+            var expectedResult = "<iframe name='apsFrame' src='' width='600' height='440' sandbox='allow-forms allow-scripts allow-same-origin allow-top-navigation'></iframe><br>" +
                 "<form action='https://sbcheckout.payfort.com/FortAPI/paymentPage' method='post' id='apsIframeForm' target='apsFrame'><br>" +
                 "<input type='hidden' name='service_command' value=\"TOKENIZATION\">" +
                 "<input type='hidden' name='installments' value=\"STANDALONE\">" +

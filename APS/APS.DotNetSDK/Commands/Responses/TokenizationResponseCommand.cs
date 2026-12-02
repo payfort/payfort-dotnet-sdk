@@ -138,10 +138,10 @@ namespace APS.DotNetSDK.Commands.Responses
         {
             var anonymized = new TokenizationResponseCommand()
             {
-                AccessCode = this.AccessCode,
+                AccessCode = string.IsNullOrEmpty(this.AccessCode) ? this.AccessCode : "***",
                 MerchantIdentifier = this.MerchantIdentifier,
                 Language = this.Language,
-                Signature = this.Signature,
+                Signature = string.IsNullOrEmpty(this.Signature) ? this.Signature : "***",
 
                 ResponseCode = this.ResponseCode,
                 ResponseMessage = this.ResponseMessage,
@@ -152,7 +152,7 @@ namespace APS.DotNetSDK.Commands.Responses
                 MerchantReference = this.MerchantReference,
                 ExpiryDate = string.IsNullOrEmpty(ExpiryDate) ? this.ExpiryDate : "***",
                 CardNumber = string.IsNullOrEmpty(CardNumber) ? this.CardNumber : "***",
-                TokenName = this.TokenName,
+                TokenName = string.IsNullOrEmpty(this.TokenName) ? this.TokenName : "***",
                 CardBin = string.IsNullOrEmpty(CardBin) ? this.CardBin : "***",
                 CardHolderName = string.IsNullOrEmpty(CardHolderName) ? this.CardHolderName : "***",
                 RememberMe = this.RememberMe,

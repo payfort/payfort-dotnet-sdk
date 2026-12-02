@@ -111,13 +111,36 @@ namespace APS.DotNetSDK.Tests.Commands.Requests
 
             //act
             var expectedResult = "{\"service_command\":\"TOKENIZATION\",\"expiry_date\":\"***\",\"card_number\":\"***\"," +
-                "\"card_security_code\":\"***\",\"card_holder_name\":\"***\",\"access_code\":\"TestAccessCode\",\"merchant_identifier\":\"TestMerchantIdentifier\"," +
-                "\"merchant_reference\":\"TestMerchantReference\",\"language\":\"testlanguage\",\"signature\":\"TestSignature\"}";
+                "\"card_security_code\":\"***\",\"card_holder_name\":\"***\",\"access_code\":\"***\",\"merchant_identifier\":\"TestMerchantIdentifier\"," +
+                "\"merchant_reference\":\"TestMerchantReference\",\"language\":\"testlanguage\",\"signature\":\"***\"}";
 
             //assert
             var actualResult = objectTest.ToAnonymizedJson();
 
             Assert.That(actualResult, Is.EqualTo(expectedResult));
+        }
+
+        [Test]
+        public void ToAnonymizedJson_MasksTokenName()
+        {
+            //arrange
+            var objectTest = new TokenizationRequestCommand()
+            {
+                AccessCode = _sdkConfigurationDto.AccessCode,
+                MerchantIdentifier = _sdkConfigurationDto.MerchantIdentifier,
+                Language = "TestLanguage",
+                Signature = "TestSignature",
+                MerchantReference = "TestMerchantReference",
+                TokenName = "TestTokenName"
+            };
+
+            //act
+            var actualResult = objectTest.ToAnonymizedJson();
+
+            //assert
+            Assert.That(actualResult, Does.Contain("\"token_name\":\"***\""));
+            Assert.That(actualResult, Does.Not.Contain("TestTokenName"));
+            Assert.That(actualResult, Does.Not.Contain("TestSignature"));
         }
 
         #region Installments

@@ -125,7 +125,7 @@ namespace APS.DotNetSDK.Web.Installments
             var signature = _signatureProvider.GetSignature(command, account.RequestShaPhrase,
                 account.ShaType);
 
-            _logger.LogDebug($"Generated signature for [Signature:{signature}]");
+            _logger.LogDebug($"Generated signature");
 
             return signature;
         }
@@ -142,17 +142,12 @@ namespace APS.DotNetSDK.Web.Installments
 
             if (!isResponseSignatureValid)
             {
-                var actualSignature = _signatureProvider.GetSignature(responseCommand, account.RequestShaPhrase,
-                    account.ShaType);
-
                 _logger.LogError($"Signature mismatch when validating the payment gateway response " +
-                                 $"Response:{@responseCommand.ToAnonymizedJson()}" +
-                                 $"ExpectedSignature:{responseCommand.Signature}," +
-                                 $"ActualSignature:{actualSignature}]");
+                                 $"[Response:{@responseCommand.ToAnonymizedJson()}]");
 
-                throw new SignatureException($"Mismatch signature when validating the payment gateway response [" +
-                                             $"ExpectedSignature:{responseCommand.Signature}," +
-                                             $"ActualSignature:{actualSignature}]");
+                // Do not include received or computed signature values: exception messages are
+                // commonly logged or returned to callers.
+                throw new SignatureException("Mismatch signature when validating the payment gateway response");
             }
         }
 

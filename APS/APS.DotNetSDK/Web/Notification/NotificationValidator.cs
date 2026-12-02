@@ -152,7 +152,10 @@ namespace APS.DotNetSDK.Web.Notification
 
             var keysToAnonymize = new List<string>()
             {
-                "customer_email", "customer_name", "customer_ip", "card_number",
+                "customer_email", "customer_name", "customer_ip", "card_number", "access_code", "signature",
+                "token_name", "authorization_code", "phone_number", "card_bin",
+                "billing_street", "billing_street2", "billing_postcode",
+                "shipping_street", "shipping_street2", "shipping_postcode",
                 "card_holder_name", "card_security_code", "expiry_date"
             };
             foreach (var item in dictionary)
