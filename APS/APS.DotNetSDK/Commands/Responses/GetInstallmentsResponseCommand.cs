@@ -28,10 +28,10 @@ namespace APS.DotNetSDK.Commands.Responses
         {
             var anonymized = new GetInstallmentsResponseCommand()
             {
-                AccessCode = this.AccessCode,
+                AccessCode = string.IsNullOrEmpty(this.AccessCode) ? this.AccessCode : "***",
                 MerchantIdentifier = this.MerchantIdentifier,
                 Language = this.Language,
-                Signature = this.Signature,
+                Signature = string.IsNullOrEmpty(this.Signature) ? this.Signature : "***",
 
                 ResponseCode = this.ResponseCode,
                 ResponseMessage = this.ResponseMessage,

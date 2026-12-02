@@ -171,7 +171,7 @@ namespace APS.DotNetSDK.Web
 
             var signature = _signatureProvider.GetSignature(command, account.RequestShaPhrase, account.ShaType);
 
-            _logger.LogInformation($"Generated signature for [MerchantReference:{command.MerchantReference},Signature:{signature}]");
+            _logger.LogInformation($"Generated signature for [MerchantReference:{command.MerchantReference}]");
             return signature;
         }
 

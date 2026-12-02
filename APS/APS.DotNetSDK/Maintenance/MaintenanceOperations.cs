@@ -162,7 +162,7 @@ namespace APS.DotNetSDK.Maintenance
 
             var responseCommand = await SendRequestAsync<TRequest, TResponse>(command, ignoreLogging);
 
-            ValidateResponseSignature(responseCommand, requestShaPhrase, responseShaPhrase, shaType, ignoreLogging);
+            ValidateResponseSignature(responseCommand, responseShaPhrase, shaType, ignoreLogging);
 
             return responseCommand;
         }
@@ -193,7 +193,7 @@ namespace APS.DotNetSDK.Maintenance
 
             if (!ignoreLogging)
             {
-                _logger.LogInformation($"Generated signature for [MerchantReference:{command.MerchantReference},Signature:{signature}]");
+                _logger.LogInformation($"Generated signature for [MerchantReference:{command.MerchantReference}]");
             }
             return signature;
         }
@@ -229,7 +229,7 @@ namespace APS.DotNetSDK.Maintenance
             }
         }
 
-        private void ValidateResponseSignature<TResponse>(TResponse responseCommand, string requestShaPhrase, string responseShaPhrase, ShaType shaType, bool ignoreLogging) where TResponse : ResponseCommand
+        private void ValidateResponseSignature<TResponse>(TResponse responseCommand, string responseShaPhrase, ShaType shaType, bool ignoreLogging) where TResponse : ResponseCommand
         {
             if (!ignoreLogging)
             {
@@ -245,18 +245,14 @@ namespace APS.DotNetSDK.Maintenance
 
             if (!isResponseSignatureValid)
             {
-                var actualSignature = _signatureProvider.GetSignature(responseCommand, requestShaPhrase, shaType);
-
                 _logger.LogError($"Signature mismatch when validating the payment gateway response " +
                                  $"[MerchantReference:{responseCommand.MerchantReference}," +
-                                 $"Response:{@responseCommand.ToAnonymizedJson()}" +
-                                 $"ExpectedSignature:{responseCommand.Signature}," +
-                                 $"ActualSignature:{actualSignature}]");
+                                 $"Response:{@responseCommand.ToAnonymizedJson()}]");
 
-                throw new SignatureException($"Mismatch signature when validating the payment gateway response [" +
-                                             $"[MerchantReference:{responseCommand.MerchantReference}," +
-                                             $"ExpectedSignature:{responseCommand.Signature}," +
-                                             $"ActualSignature:{actualSignature}]");
+                // Do not include received or computed signature values: exception messages are
+                // commonly logged or returned to callers.
+                throw new SignatureException($"Mismatch signature when validating the payment gateway response " +
+                                             $"[MerchantReference:{responseCommand.MerchantReference}]");
             }
         }
         #endregion

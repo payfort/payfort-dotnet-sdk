@@ -76,9 +76,9 @@ namespace APS.DotNetSDK.Commands.Responses
         {
             var anonymized = new CaptureResponseCommand()
             {
-                Signature = this.Signature,
+                Signature = string.IsNullOrEmpty(this.Signature) ? this.Signature : "***",
 
-                AccessCode = this.AccessCode,
+                AccessCode = string.IsNullOrEmpty(this.AccessCode) ? this.AccessCode : "***",
                 MerchantIdentifier = this.MerchantIdentifier,
                 Language = this.Language,
                 MerchantReference = this.MerchantReference,

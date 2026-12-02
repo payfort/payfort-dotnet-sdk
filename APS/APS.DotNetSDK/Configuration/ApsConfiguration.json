@@ -35,7 +35,7 @@
     "initiativeContext": "com.amazonpaymentservices.test"
   },
   "RedirectFormTemplate": "<form action='{0}' method='post' name='redirectToApsForm'><br>{1}</form>",
-  "StandardFormTemplate": "<iframe name='apsFrame' src='' width='600' height='440'></iframe><br><form action='{0}' method='post' id='apsIframeForm' target='apsFrame'><br>{1}<input value='Place Order' type='submit' id='apsIframeForm'></form>",
+  "StandardFormTemplate": "<iframe name='apsFrame' src='' width='600' height='440' sandbox='allow-forms allow-scripts allow-same-origin allow-top-navigation'></iframe><br><form action='{0}' method='post' id='apsIframeForm' target='apsFrame'><br>{1}<input value='Place Order' type='submit' id='apsIframeForm'></form>",
   "CustomFormTemplate": "<form action='{0}' method='post' name='redirectToApsForm'><br>{1}<br>{2}<input value='Place Order' type='submit' id='redirectToApsForm'></form>",
   "CloseModalJavaScript": "<script>var myModal = window.parent.document.getElementById('myModal'); if (!(myModal == null)) { myModal.style.display = 'none';}</script>",
   "CloseIframeJavaScript": "<script>var iframe = window.parent.document.getElementById('iframeDiv');if (!(iframe == null)) { iframe.innerHTML = '';}</script>"

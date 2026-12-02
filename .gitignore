@@ -25,3 +25,11 @@
 /*/.idea
 /.idea/
 .DS_Store
+
+# Runtime logs can contain request data, signatures and credentials - never commit them
+logs/
+*.log
+
+# Local merchant credentials - keep real values out of source control.
+# Copy MerchantSdkConfiguration.json to MerchantSdkConfiguration.local.json and fill it in.
+*.local.json

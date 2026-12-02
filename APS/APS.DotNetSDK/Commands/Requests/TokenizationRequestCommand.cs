@@ -120,13 +120,13 @@ namespace APS.DotNetSDK.Commands.Requests
         {
             var anonymized = new TokenizationRequestCommand()
             {
-                AccessCode = this.AccessCode,
+                AccessCode = string.IsNullOrEmpty(this.AccessCode) ? this.AccessCode : "***",
                 MerchantIdentifier = this.MerchantIdentifier,
                 Language = this.Language,
-                Signature = this.Signature,
+                Signature = string.IsNullOrEmpty(this.Signature) ? this.Signature : "***",
 
                 MerchantReference = this.MerchantReference,
-                TokenName = this.TokenName,
+                TokenName = string.IsNullOrEmpty(this.TokenName) ? this.TokenName : "***",
                 ReturnUrl = this.ReturnUrl,
                 ExpiryDate = string.IsNullOrEmpty(ExpiryDate) ? this.ExpiryDate : "***",
                 CardNumber = string.IsNullOrEmpty(CardNumber) ? this.CardNumber : "***",

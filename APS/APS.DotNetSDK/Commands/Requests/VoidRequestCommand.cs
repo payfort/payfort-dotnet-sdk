@@ -34,10 +34,10 @@ namespace APS.DotNetSDK.Commands.Requests
         {
             var anonymized = new VoidRequestCommand()
             {
-                AccessCode = this.AccessCode,
+                AccessCode = string.IsNullOrEmpty(this.AccessCode) ? this.AccessCode : "***",
                 MerchantIdentifier = this.MerchantIdentifier,
                 Language = this.Language,
-                Signature = this.Signature,
+                Signature = string.IsNullOrEmpty(this.Signature) ? this.Signature : "***",
 
                 MerchantReference = this.MerchantReference,
                 FortId = this.FortId,
