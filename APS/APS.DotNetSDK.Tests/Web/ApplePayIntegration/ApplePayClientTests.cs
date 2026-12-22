@@ -79,6 +79,28 @@ namespace APS.DotNetSDK.Tests.Web.ApplePayIntegration
             Assert.ThrowsAsync<ArgumentException>(async () => await client.RetrieveMerchantSessionAsync($"{urlWithInvalidHttpScheme}{RequestUri}"));
         }
 
+        [TestCase("https://evil.example.com")]
+        [TestCase("https://apple.com.evil.example")]
+        [TestCase("https://evilapple.com")]
+        [TestCase("https://apple.com")]
+        public async Task RetrieveMerchantSession_ThrowsException_UrlHostIsNotAppleDomain(string nonAppleUrl)
+        {
+            var certificate = new X509Certificate2(await File.ReadAllBytesAsync(_filePath));
+            SdkConfiguration.Configure(FilePathMerchantConfiguration, _loggerFactoryMock.Object,
+                new ApplePayConfiguration(
+                    certificate));
+
+            var client = new ApplePayClient(_apiProxyMock.Object);
+
+            _apiProxyMock.Invocations.Clear();
+
+            //act
+            Assert.ThrowsAsync<ArgumentException>(async () => await client.RetrieveMerchantSessionAsync($"{nonAppleUrl}{RequestUri}"));
+
+            _apiProxyMock.Verify(x => x.PostAsync<PaymentSessionRequest, PaymentSessionResponse>(
+                It.IsAny<PaymentSessionRequest>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        }
+
         [Test]
         public async Task RetrieveMerchantSession_ThrowsException_UrlInputIsInvalid()
         {
