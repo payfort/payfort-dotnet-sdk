@@ -14,6 +14,8 @@ namespace APS.DotNetSDK.Web.ApplePayIntegration
         private readonly ApplePaySessionRetrievalConfiguration _configuration;
        
 
+        private const string AppleDomainSuffix = ".apple.com";
+
         private readonly object _lockObject = new object();
         private bool _disposed;
 
@@ -55,6 +57,11 @@ namespace APS.DotNetSDK.Web.ApplePayIntegration
             if (result == false || uri.Scheme != Uri.UriSchemeHttps)
             {
                 throw new ArgumentException("Please provide a valid url with https scheme");
+            }
+
+            if (!uri.Host.EndsWith(AppleDomainSuffix, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException($"URL hostname must be an Apple Pay gateway domain. Got: {uri.Host}");
             }
 
             var request = new PaymentSessionRequest()
